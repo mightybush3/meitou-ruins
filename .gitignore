@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+out/
+tools/fixture/out/
+tools/runner/out/
+
+# Local files, never published
+testdata/
+Local.props
+*.log
+
+# Local files, never published
+upstream-build/

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Machine-specific paths: copy Local.props.example to Local.props (gitignored) at the repo root. -->
+  <Import Project="$(MSBuildThisFileDirectory)../Local.props" Condition="Exists('$(MSBuildThisFileDirectory)../Local.props')" />
+
+  <!-- The rules and the saved state. The engine's assemblies are references only, so they are loaded at run time from the
+       installed game folder (read only). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="MeitouGameDir" Value="$(MeitouGameDir)" />
+    <PackageReference Include="Meitou.References" Version="0.50.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MeitouRuins.csproj" />
+  </ItemGroup>
+
+  <Target Name="RequireLocalProps" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(MeitouGameDir)' == ''" Text="MeitouGameDir is not set: copy Local.props.example to Local.props at the repo root and set it." />
+  </Target>
+
+</Project>

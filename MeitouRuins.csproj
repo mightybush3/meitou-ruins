@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Meitou Ruins: wiped-out NPC towns slowly fall into ruin. Requires the Meitou client; not a vanilla Kenshi mod.
+       The built mod folder is out/MeitouRuins/; nothing is installed. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>MeitouRuins</AssemblyName>
+    <RootNamespace>MeitouRuins</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutDir>$(MSBuildThisFileDirectory)out\MeitouRuins\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The game's public API; nothing from it is copied to the output (the game supplies it). -->
+    <PackageReference Include="Meitou.References" Version="0.50.0" />
+    <InternalsVisibleTo Include="MeitouRuins.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Header-only data file: the game lists and enables a local mod by it, and shows its description. -->
+    <None Include="data/MeitouRuins.mod" Link="MeitouRuins.mod" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

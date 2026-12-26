@@ -1,0 +1,8 @@
+<!-- Copy this file to Local.props (gitignored) and set the path for this machine. Every project imports it. -->
+<Project>
+  <PropertyGroup>
+    <!-- The Meitou version folder (the one that holds Meitou.Core.dll), e.g. <Meitou install folder>/versions/0.50.0.
+         Only the tests and the headless checks use it: they load the engine's assemblies from it. It is only read. -->
+    <MeitouGameDir></MeitouGameDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  // Test fixture only: run under `meitou-tools mod-check` by run.sh, never installed.
+  "id": "ruins-fixture",
+  "apiVersion": 10,
+  "version": "0.0.1",
+  "assemblies": ["RuinsFixture.dll"],
+  "entry": "RuinsFixture.FixtureMod",
+  "dependencies": [{ "id": "meitou-ruins", "version": ">=0.1.0" }],
+  "loadAfter": ["meitou-ruins"]
+}
