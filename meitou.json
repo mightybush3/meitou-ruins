@@ -3,7 +3,7 @@
   "id": "meitou-ruins",
   "apiVersion": 10,
   "version": "0.1.0",
-  "gameVersion": ">=0.50.0 <0.51.0",
+  "gameVersion": ">=0.53.0",
   "assemblies": ["MeitouRuins.dll"],
   "entry": "MeitouRuins.RuinsMod"
 }

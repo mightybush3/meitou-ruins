@@ -25,45 +25,49 @@ Recorded from the user.
 
 7. **The game's "another town" block stays.** A ruined town or outpost must be claimed before the player can build in it.
 8. **One claimed building unlocks the whole old town area**, not just the ground near the claimed buildings.
+9. **New construction founds no outpost** in a claimed ruin until the counted total reaches 4, although this affects
+   player-built structures. It is a second small patch.
 
 ### Small and large claims
 
-9. **The threshold is 4 buildings in one place** (one settlement or ruin cluster).
-   - **Small claim, 1 to 3:** no raids and no official outpost.
-   - **Large claim, 4 or more:** an official player outpost. It draws raids and is subject to everything a player-made outpost
-     can undergo, including being turned into a town.
-10. **What counts** (approved, with the split under "Counting"): a building with an interior that is not a wall, gate, turret or
+10. **The threshold is 4 buildings in one place** (one settlement or ruin cluster).
+    - **Small claim, 1 to 3:** no raids and no official outpost.
+    - **Large claim, 4 or more:** an official player outpost. It draws raids and is subject to everything a player-made outpost
+      can undergo, including being turned into a town.
+11. **What counts** (approved, with the split under "Counting"): a building with an interior that is not a wall, gate, turret or
     furniture, whether claimed or built by the player inside the claim's area. Claim 3, build a 4th, and the claim is promoted.
     Demolishing it demotes the claim.
-11. **What never counts.** Walls, gates, turrets and other defences.
-12. **Held buildings always count.** A claimed or player-built building never turns into a ruin while the claim is held, and
+12. **What never counts.** Walls, gates, turrets and other defences.
+13. **Held buildings always count.** A claimed or player-built building never turns into a ruin while the claim is held, and
     phase 1 decay never touches a claimed building. It can decay only after release, when the place is unowned and wiped out.
-13. **Demotion.** A large claim that falls to 3 or fewer (release, partial release, demolition) stops being an official
+14. **Demotion.** A large claim that falls to 3 or fewer (release, partial release, demolition) stops being an official
     outpost and stops drawing raids.
-14. **Except a Fiefdom town.** If it was made into a town, the demotion is refused and a warning is shown.
+15. **Except a Fiefdom town.** If it was made into a town, the demotion is refused. "Abandon" is refused too until town status
+    is removed. A clear warning says that a Fiefdom town with 3 or fewer buildings **still draws raids**, because Fiefdom made
+    it a town: the one exception to the small-claim raid block.
 
 ### Raids
 
-15. **Ruins never changes raid strength or frequency.** It only makes a large claim a real outpost, so raids can start.
-16. **Installed raid mods take priority.** A mod that scales by outpost size, building count or wealth applies to a promoted
+16. **Ruins never changes raid strength or frequency.** It only makes a large claim a real outpost, so raids can start.
+17. **Installed raid mods take priority.** A mod that scales by outpost size, building count or wealth applies to a promoted
     claim exactly as its author intended. Nothing defaults to stock behaviour unless no mod covers it.
-17. **A small claim never draws raids**, even if a mod would target it, for example by counting player-owned buildings. This
+18. **A small claim never draws raids**, even if a mod would target it, for example by counting player-owned buildings. This
     covers **only buildings taken over through a Ruins claim**. Player-built bases, outposts and structures are left alone:
     stock raids and other mods treat them as they always have. The exclusion lifts at 4 or more.
-18. **A raid still marching after demotion, with no other player outpost, is ended by the mod**, once a test shows that is safe.
+19. **A raid still marching after demotion, with no other player outpost, is ended by the mod**, once a test shows that is safe.
 
 ### Release, indicator, repair
 
-19. **Abandoning.** A faction-menu button releases a place after a clear warning. The place goes back to unowned and wiped
+20. **Abandoning.** A faction-menu button releases a place after a clear warning. The place goes back to unowned and wiped
     out, so it can be claimed again.
-20. **Player-built structures are left standing, unowned**, not demolished.
-21. **Contents.** The earlier decision was that items in the base drop on the floor after a warning to empty it. With buildings
-    left standing, the recommendation is that contents stay inside. **Not yet confirmed** (open question 2).
-22. **Abandoning and characters.** Characters keep their squads. They lose only their ties to the base (beds, workstation jobs,
+21. **Player-built structures are left standing, unowned**, not demolished.
+22. **Contents stay inside the buildings**, claimed and player-built alike. This replaces the original rule that items drop on
+    the floor. The warning says the player loses ownership of the buildings and everything inside.
+23. **Abandoning and characters.** Characters keep their squads. They lose only their ties to the base (beds, workstation jobs,
     job lists, stay-here orders), wherever they are.
-23. **Indicator.** Clicking a building already shows its owner. Preferred: "Wiped-out" next to the town name in that panel.
+24. **Indicator.** Clicking a building already shows its owner. Preferred: "Wiped-out" next to the town name in that panel.
     Fallback: a mark such as "*" on the settlement's map icon to show it can be claimed.
-24. **Phase 3.** Repair ruined houses, using the engine's own construction-site path.
+25. **Phase 3.** Repair ruined houses, using the engine's own construction-site path.
 
 ## What the engine gives us
 
@@ -178,9 +182,17 @@ Also *(to verify)*: outpost membership of a level building survives save and loa
 town. Recommended: create nothing and join nothing, and keep the claimed buildings excluded.
 
 **A claim made into a Fiefdom town.** At 3 or fewer it is not demoted. The mod reads the outpost's `ModTags["fiefdom"]`
-*(to verify: the value for a real outpost made into a town)*, keeps the outpost and warns: "*name* is a Fiefdom town, so it
-stays an outpost and can still be raided." Demolition is the engine's action and cannot be refused; only the demotion is. The
-mod can refuse its own release actions, and recommended: it refuses "Abandon" until town status is removed in Fiefdom.
+*(to verify: the value for a real outpost made into a town)* and keeps the outpost. Demolition is the engine's action and cannot
+be refused; only the demotion is. "Abandon" is refused until town status is removed in Fiefdom.
+
+The warning appears in two places:
+
+- **When the demotion is refused**, as a message: "WARNING: *name* is a Fiefdom town with 3 or fewer buildings. Raids will
+  continue, because Fiefdom made it a town. Remove its town status in Fiefdom to stop them."
+- **On the claim panel** of every building there, as a row (`AddBuildingRows`) for as long as this is true: "WARNING: Fiefdom
+  town, still raided".
+
+Pressing "Abandon" shows: "*name* is a Fiefdom town. Remove its town status in Fiefdom before abandoning it."
 
 ## Building in a claimed ruin
 
@@ -209,16 +221,15 @@ new placement is refused again. Structures already standing stay, because the ch
 restores permission.
 
 **The catch: building founds an outpost.** A building on open ground has no parent, so the engine gives it an outpost at once
-(`TownFor`; linking walls go through `TownForWalls`). In a small claim that makes a raid target, against decision 9.
+(`TownFor`; linking walls go through `TownForWalls`). In a small claim that makes a raid target, against decision 10.
 
 | Rank | Option | Effect |
 |---|---|---|
-| 1 | **Harmony prefix on `TownFor` and `TownForWalls`**: in a claimed place under 4, new construction joins no outpost | keeps the tiers as decided; the 4th counted building promotes |
+| 1 | **Harmony prefix on `TownFor` and `TownForWalls`** (chosen): in a claimed place under 4, new construction joins no outpost | keeps the tiers as decided; the 4th counted building promotes |
 | 2 | Let the engine found it, then detach and `ReassessTown` | no extra patch, but an outpost exists for a moment and is announced or saved if interrupted |
 | 3 | Leave stock | any outdoor building makes the claim raidable; the small tier only holds while nothing is built outside |
 
-Option 1 withholds an outpost from player-built structures, which decision 17 said to leave alone, so it needs your approval
-(open question 1). Without an outpost, features that depend on one (town building menu, outpost name, some job reach) may not
+Option 1 is approved (decision 9). Without an outpost, features that depend on one (town building menu, outpost name, some job reach) may not
 work there *(to verify)*.
 
 
@@ -244,7 +255,7 @@ That is about the characters, not the claim.
    still in it (a merged base), it stays as their base, which is correct.
 
 **A raid already on its way.** When its target outpost disappears, the engine redirects the raid to another player town after
-about 0.2 game hours. Raid Commander already handles a lost target. With no other player town, the mod ends it (decision 18) by
+about 0.2 game hours. Raid Commander already handles a lost target. With no other player town, the mod ends it (decision 19) by
 calling the private static `PopulationSystem.EndRaid` with "retreated", for campaigns targeting the removed outpost.
 
 **Test before shipping**, headless: start a raid on a promoted claim, demote it, and check that the raid ends, its squads walk
@@ -292,9 +303,9 @@ small published list owned by the mod's system.
 `AddScreenControls("overview", "FactionInfoPanel", ...)`. It lists claimed places, each with "Abandon". A single claimed
 building can also be released from its panel.
 
-**Warning.** `PlayerInterface.Confirm` is internal, so use the mod's own window (`AddWindow`): "Abandon *name*? Empty the base
-first. You will lose ownership of every building here. The ones you built stay standing, and anything left inside stays for
-anyone to take." Nothing happens until confirmed.
+**Warning.** `PlayerInterface.Confirm` is internal, so use the mod's own window (`AddWindow`): "Abandon *name*?
+You will lose ownership of these buildings and everything inside. The buildings stay standing." Nothing happens until
+confirmed.
 
 **Order of work on the tick**
 
@@ -311,9 +322,8 @@ anyone to take." Nothing happens until confirmed.
 keeps its furniture and survives save and load is *(to verify)*. Half-built sites are left unowned too. Phase 1 decays only the
 town's own buildings, so player-built structures stay standing for good. They can be claimed again.
 
-**Contents (recommended).** Items stay inside, in claimed and player-built buildings alike. This conflicts with the earlier
-"items drop on the floor" decision for claimed buildings. It is also simpler and nothing can be lost in the move, though phase
-1 will still move a claimed building's items to the ground if it later falls.
+**Contents stay inside** (decision 22). Nothing is moved on release, so nothing can be lost in a move. If phase 1 later ruins
+a released town building, it puts that building's items on the ground as it does today.
 
 **Dangling references to check** *(all to verify in a headless fixture)*
 
@@ -359,10 +369,17 @@ The repaired house is an empty shell, and only buildings the engine treats as pr
 - **Reflection and Harmony** break silently when the engine changes: check members at load and disable the feature.
 - **Removing the mod.** A promoted outpost stays as an ordinary outpost.
 
-## Open questions
+## Build order: spikes
 
-1. **Building in a small claim founds an outpost.** May the mod stop new construction there from founding one until the count
-   reaches 4 (recommended), even though player-built structures were to be left alone?
-2. **Contents on abandon:** keep them inside (recommended), or still drop the claimed buildings' items on the floor?
-3. **Fiefdom town:** refuse "Abandon" too until town status is removed (recommended)? While it stays at 3 or fewer it can
-   still be raided, an exception to "a small claim never draws raids".
+Each spike is a throwaway headless fixture, run on a copy of a save, before any of its feature is built. Size is relative:
+S is under 100 lines, M about 100 to 300, L more than that.
+
+| # | Spike | What it proves | If it fails | Size |
+|---|---|---|---|---|
+| 1 | **Promotion with intact claimed houses** | A claim of intact houses can be given `BuildSite`s in a new outpost (public `Add` first, reflection second); the outpost survives an engine refit, has level 1 or more, is a raid target and survives save, reload and demotion | The tier design needs rework, so nothing else starts until this passes | L |
+| 2 | **`TownBlock` build unlock** | The patch allows placement anywhere in the claimed town's circle, in preview and simulation; neighbouring towns, roads and unowned interiors stay blocked | Building in ruins needs another route | S |
+| 3 | **No outpost before 4** | Prefixes on `TownFor` and `TownForWalls` stop houses, outdoor machines and walls founding an outpost; the 4th counted building promotes; construction, jobs and storage still work without an outpost | Fall back to detach and `ReassessTown` | M |
+| 4 | **Contents in unowned structures** | Claimed and player-built buildings set unowned keep their furniture and items through save, reload and removal of the mod, and can be claimed again | Keep player-built structures owned, or move items out: back to you for a decision | M |
+| 5 | **Safely ending a raid** | Calling `EndRaid` on a raid whose outpost was removed ends it, squads walk home, no errors, save and reload work, thread counts agree; also with Raid Commander enabled | Leave the raid to the engine and report it | M |
+
+Spike 5 needs the outpost from spike 1. Spike 3 needs the unlock from spike 2.

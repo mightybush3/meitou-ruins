@@ -16,7 +16,7 @@
 
   <ItemGroup>
     <!-- The game's public API; nothing from it is copied to the output (the game supplies it). -->
-    <PackageReference Include="Meitou.References" Version="0.50.0" />
+    <PackageReference Include="Meitou.References" Version="0.53.0" />
     <InternalsVisibleTo Include="MeitouRuins.Tests" />
   </ItemGroup>
 

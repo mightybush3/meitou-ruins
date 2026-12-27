@@ -3,7 +3,7 @@
 **Requires the Meitou client. This is not a vanilla Kenshi mod.**
 
 Wiped-out NPC towns, faction bases and outposts slowly fall into ruin, and what was inside is left on the ground. For
-[Meitou](https://github.com/VlcekM/MeitouClient) 0.50.0, the open-source reimplementation of the Kenshi engine by VlcekM.
+[Meitou](https://github.com/VlcekM/MeitouClient) 0.53.0 or later, the open-source reimplementation of the Kenshi engine by VlcekM.
 
 Checked headlessly against a test save. **Not yet tried in game.**
 
