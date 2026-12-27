@@ -7,6 +7,21 @@ Wiped-out NPC towns, faction bases and outposts slowly fall into ruin, and what 
 
 Checked headlessly against a test save. **Not yet tried in game.**
 
+## About this project: AI made
+
+All of the code in this repository was written by AI, and it's heavily vibe coded. Most of the ideas, design and
+balancing are mine.
+
+It's 100% open source. Anyone, human or otherwise, is free to use it, change it and build on it under the terms in
+[LICENSE](LICENSE).
+
+Two favors I'd ask, though they aren't conditions:
+
+- **Credit me** with a link to this repository if you use my ideas.
+- **Show me what you make.** Open an issue here with a link, so I can follow your progress.
+
+If you can do what the AI and I are doing, but 10x better, please do. I'd love to see it.
+
 ## What it does
 
 - A settlement that the game has marked as **wiped out** for **14 game days** starts to decay: **2 buildings every 2 game
@@ -76,5 +91,5 @@ the mod.
 
 ## Licence and credits
 
-GPL-3.0 (`LICENSE`), the same as the Meitou client. Meitou is by VlcekM. Kenshi is by Lo-Fi Games; this project is not
+GPL-3.0 (`LICENSE`), the same as the [Meitou client](https://github.com/VlcekM/MeitouClient) by VlcekM. Kenshi is by Lo-Fi Games; this project is not
 affiliated with them and ships none of their assets.
