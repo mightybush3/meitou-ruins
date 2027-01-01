@@ -1,11 +1,12 @@
-# Meitou Ruins
+# [Meitou-Client] Ruins
 
 **Requires the Meitou client. This is not a vanilla Kenshi mod.**
 
-Wiped-out NPC towns, faction bases and outposts slowly fall into ruin, and what was inside is left on the ground. For
+Wiped-out NPC towns, faction bases and outposts slowly fall into ruin, and their loot is left on the ground. For
 [Meitou](https://github.com/VlcekM/MeitouClient) 0.53.0 or later, the open-source reimplementation of the Kenshi engine by VlcekM.
 
-Checked headlessly against a test save on Meitou 0.53.0, 0.57.0 and 0.60.0. **Not yet tried in game.**
+Checked by automated tests without the game window, on a test save, with Meitou 0.53.0, 0.57.0 and 0.60.0.
+**Not yet tried in game.**
 
 ## About this project: AI made
 
@@ -21,6 +22,45 @@ Two favors I'd ask, though they aren't conditions:
 - **Show me what you make.** Open an issue here with a link, so I can follow your progress.
 
 If you can do what the AI and I are doing, but 10x better, please do. I'd love to see it.
+
+## Install
+
+**Before you begin:** you need Kenshi and [Meitou](https://github.com/VlcekM/MeitouClient) 0.53.0 or later. Make a copy of your
+save: buildings that fell into ruin stay ruins, also without the mod.
+
+1. Close the game and the Meitou launcher.
+2. Open the [Releases page](../../releases) of this repository and download the newest `Meitou-Client-Ruins-<version>.zip`. It is
+   under **Assets**. Do not take "Source code" from that list: it is not the finished mod.
+3. Open the ZIP and drag the folder `MeitouRuins` into the `mods` folder of Kenshi. To find that folder, right-click Kenshi
+   in Steam and choose **Manage > Browse local files**.
+4. Check that you now have the file `mods\MeitouRuins\MeitouRuins.mod`. If there is one more folder in between,
+   move the inner folder up.
+5. Start the Meitou launcher, open **Mods** and make sure that **MeitouRuins** is ticked.
+6. Press **Play**, then load your save in the game. Do not press **Continue** this first time: it can use the mod list stored in
+   your save, and the new mod is not on it yet.
+
+The mod runs if its settings are in the game under **Settings > Mods**.
+
+On a server, the server and every player need this same download.
+
+### Update
+
+1. Close the game and the Meitou launcher.
+2. Delete the folder `MeitouRuins` in the `mods` folder.
+3. Put the new folder in its place. The mod stays ticked and keeps its settings.
+
+[CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+
+### Remove
+
+Close the game and the launcher, then delete the folder `MeitouRuins` from the `mods` folder. This is safe for saves: ruins already
+made are ordinary ruined buildings in the save and stay, and so does the loot on the ground. The mod's own data in the save is
+ignored without it.
+
+### Build it from source
+
+You can also build the mod yourself: see [Build and check](#build-and-check). That makes the folder `out/MeitouRuins`. Use it in
+step 3 instead of the folder from the ZIP.
 
 ## What it does
 
@@ -42,7 +82,10 @@ default, so set 14 again if you want it.
   drop yourself are destroyed by the game once you are about 1 km away. In 0.1.0 that happened to this loot too; what 0.1.0 already left out is not rescued.)
 - It lies on the lowest floor of the house. Where no floor is found, or the ruin has lost that floor, a thing can hang in the
   air or lie under a floor: hold Alt to see the names and pick it up. In a house dug into a hill, it can lie on the hillside.
-- It is **nobody's**: picking it up is no theft, also where taking it out of the dead town's containers would have been.
+- Most of it is **nobody's**: picking it up is no theft, also where taking it out of the dead town's containers would have been.
+- **Known faults in 0.1.1.** The next version fixes both.
+  - Goods from a shop can still belong to the shop when they lie on the ground. Taking them can then count as theft.
+  - What was in the town's own workbenches and machines is not put on the ground.
 - Otherwise it is like anything lying around. Characters and animals can pick it up or eat it, and an admin's command that
   clears dropped items removes it. A thing you pick up and drop again stays too, unless it joined a stack you already
   carried; then the game treats it like anything else you drop.
@@ -73,15 +116,6 @@ On the Settings screen's Mods page:
 | Buildings ruined at a time | 2 |
 | Game hours between those | 2 |
 
-## Install
-
-1. Close Meitou.
-2. Copy `out/MeitouRuins` to your Kenshi `mods` folder.
-3. Enable **MeitouRuins** in the Meitou launcher.
-
-**Removing it** is safe for saves: ruins already made are ordinary ruined buildings in the save and stay, and so does the loot on the
-ground. The mod's own data in the save is ignored without it. Back up saves before trying any mod: ruins are not undone.
-
 ## Build and check
 
 Copy `Local.props.example` to `Local.props` and set the Meitou version folder (only tests and checks need it).
@@ -107,7 +141,6 @@ the mod, and counts what a town held after walking away, saving and loading.
 | `data/MeitouRuins.mod` | Header only, so the game lists the mod and shows its description |
 | `tests/` | Unit tests for the detection rules, the schedule and the saved state |
 | `tools/fixture/`, `tools/runner/` | Headless checks |
-| `docs/phase2-claim-and-release.md` | Design only: claiming, releasing and repairing ruins |
 
 ## Licence and credits
 
