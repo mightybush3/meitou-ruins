@@ -6,7 +6,7 @@ namespace MeitouRuins;
 /// <summary>The rules that need no world: which settlements count, when they are ripe, and in what order buildings fall.</summary>
 internal static class RuinRules
 {
-    public const int DefaultGraceDays = 14;
+    public const int DefaultGraceDays = 30;
     public const int DefaultBuildingsPerStep = 2;
     public const int DefaultHoursBetweenSteps = 2;
     public const double HoursPerDay = 24;

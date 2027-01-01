@@ -106,14 +106,14 @@ internal sealed class Script(Action<string> info, Action<string> error) : ITickS
         yield return 10;
         Check("nothing falls on the day of the wipe", Count(world, doomed) == 0);
 
-        world.GameHours += 13 * Day;
+        world.GameHours += 29 * Day;
         yield return 10;
-        Check("nothing falls after 13 days", Count(world, doomed) == 0);
+        Check("nothing falls after 29 days", Count(world, doomed) == 0);
 
         world.GameHours += Day + 1;
         yield return 3;
         int first = Count(world, doomed);
-        Check($"after 14 days a few buildings fall ({first})", first is > 0 and <= 2 && first < doomed.Length);
+        Check($"after 30 days a few buildings fall ({first})", first is > 0 and <= 2 && first < doomed.Length);
         Note(world, doomed);
 
         pools.Ded = false;
@@ -124,7 +124,7 @@ internal sealed class Script(Action<string> info, Action<string> error) : ITickS
         Wipe(world, pools);
         world.GameHours += 1;
         yield return 10;
-        world.GameHours += 13 * Day;
+        world.GameHours += 29 * Day;
         yield return 10;
         Check("a new wipe starts a new clock", Count(world, doomed) == first);
 

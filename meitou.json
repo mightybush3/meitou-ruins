@@ -2,7 +2,7 @@
   // Meitou code-mod manifest. Requires the Meitou client. This is not a vanilla Kenshi mod.
   "id": "meitou-ruins",
   "apiVersion": 10,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "gameVersion": ">=0.53.0",
   "assemblies": ["MeitouRuins.dll"],
   "entry": "MeitouRuins.RuinsMod"

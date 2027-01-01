@@ -35,12 +35,12 @@ public class RuinRulesTests
         Assert.Equal(tracked, RuinRules.ShouldTrack(Type(type), wiped, switched, player));
 
     [Fact]
-    public void A_town_is_ripe_after_fourteen_days_and_not_before()
+    public void A_town_is_ripe_after_thirty_days_and_not_before()
     {
         const double dead = 100;
-        double ripe = dead + 14 * 24;
+        double ripe = dead + 30 * 24;
 
-        Assert.Equal(14, RuinRules.DefaultGraceDays);
+        Assert.Equal(30, RuinRules.DefaultGraceDays);
         Assert.False(RuinRules.IsRipe(dead, ripe - 0.01, RuinRules.DefaultGraceDays));
         Assert.True(RuinRules.IsRipe(dead, ripe, RuinRules.DefaultGraceDays));
     }

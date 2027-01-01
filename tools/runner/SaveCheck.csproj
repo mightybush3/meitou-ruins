@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <AssemblyMetadata Include="MeitouGameDir" Value="$(MeitouGameDir)" />
-    <Compile Include="Program.cs" />
+    <Compile Include="*.cs" />
     <Reference Include="Meitou.Core"><HintPath>$(MeitouGameDir)/Meitou.Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Meitou.Data"><HintPath>$(MeitouGameDir)/Meitou.Data.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MeitouClient"><HintPath>$(MeitouGameDir)/MeitouClient.dll</HintPath><Private>false</Private></Reference>

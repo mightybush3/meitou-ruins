@@ -16,7 +16,8 @@ shift
 
 dotnet build "$H/MeitouRuins.csproj" -c Release --nologo -v q
 dotnet build "$H/tools/fixture/RuinsFixture.csproj" -c Release --nologo -v q
-dotnet build "$H/tools/runner/SaveCheck.csproj" -c Release --nologo -v q
+# The property given here beats the one in Local.props, which may name another version.
+dotnet build "$H/tools/runner/SaveCheck.csproj" -c Release --nologo -v q -p:MeitouGameDir="$MEITOU_GAME_DIR"
 
 mkdir -p "$WORK"
 status=0
@@ -36,7 +37,7 @@ for save in "$@"; do
     dotnet "$H/tools/runner/out/SaveCheck.dll" "$WORK/$name" "$WORK/$name-resaved" "$H/out/MeitouRuins" \
         >"$WORK/$name-save.log" 2>&1 || status=1
     echo "== $name (save)"
-    grep -E 'meitou-ruins|^PASS|^FAIL|rror|xception' "$WORK/$name-save.log"
+    grep -E '^game|meitou-ruins|^PASS|^FAIL|rror|xception' "$WORK/$name-save.log"
     # A check that failed, or a script that never reached its end, fails the run.
     if grep -q ' FAIL ' "$WORK/$name-fixture.log" || [ "$(grep -c 'ruins-fixture: done' "$WORK/$name-fixture.log")" != 3 ]; then
         status=1

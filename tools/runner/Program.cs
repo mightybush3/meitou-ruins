@@ -15,7 +15,8 @@ using Meitou.Simulation.Saving;
 // SaveCheck <save folder> <output folder> <mod folder>
 //
 // Flags a town near the player wiped out long ago, lets the mod ruin part of it, saves the world to the output folder, then
-// loads that save with the mod and without it. Reads the game folders only; the save given should be a copy.
+// loads that save with the mod and without it. Then checks what becomes of the contents (LootCheck). Reads the game folders
+// only; the save given should be a copy.
 internal static class Program
 {
     private static readonly string GameDir = typeof(Program).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
@@ -29,6 +30,7 @@ internal static class Program
             return 2;
         }
 
+        Console.WriteLine($"game      {GameDir}");
         AssemblyLoadContext.Default.Resolving += (context, name) =>
             Path.Combine(GameDir, name.Name + ".dll") is var path && File.Exists(path) ? context.LoadFromAssemblyPath(path) : null;
         int code = Check.Run(GameDir, Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
@@ -39,10 +41,13 @@ internal static class Program
 }
 
 // Apart from Program, so the game's types are bound only once the resolver is in place.
-internal static class Check
+internal static partial class Check
 {
     private static int s_failures;
     private static World? s_current;
+
+    // A save without the level data writes no zone files for the places visited, so nothing of a ruin would be in it.
+    private static WorldLevelData s_levels = null!;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static int Run(string gameDir, string save, string output, string mod)
@@ -55,6 +60,9 @@ internal static class Check
         GameDatabase db = Part<GameDatabase>("Db");
         PopulationData data = Part<PopulationData>("Data");
         IWalkability walk = Part<IWalkability>("Walk");
+        s_levels = WorldLevelData.Load(install, includeInteriors: true);
+        // As the game sets it up: without the layouts its clean-up of items left on old display slots never runs.
+        data.Layouts = new BuildingLayouts(db, s_levels.Interiors);
 
         var info = new ModInfo(Path.GetFileName(mod), Path.Combine(mod, Path.GetFileName(mod) + ".mod"), ModSource.Local);
         ModHost host = ModHost.Load(new ModHostOptions([info], db, data, () => s_current));
@@ -78,7 +86,7 @@ internal static class Check
             // The mod looks once a game hour: let it see the wipe before the days are counted.
             world.GameHours += 1;
             world.RunTick();
-            world.GameHours += 15 * 24;
+            world.GameHours += 31 * 24;
             for (int i = 0; i < 20; i++) world.RunTick();
             // Stop part way, so that there is progress to carry over.
             world.GameHours += 3;
@@ -88,12 +96,8 @@ internal static class Check
             systems = ModHash(world);
             Expect($"{town.Town.Name}: part of the town has fallen ({ruined.Length})", ruined.Length > 0);
 
-            double hours = world.GameHours;
-            var clock = new SaveClock((int)(hours / 24), (int)(hours % 24), (int)(hours * 60 % 60));
-            SaveGame written = SaveCapture.Capture(world, data, clock, loaded);
-            host.CaptureSaveData(world, written.ModData);
+            SaveGame written = Save(world, data, host, loaded, output);
             Expect("the save holds the mod's data", written.ModData.ContainsKey("meitou-ruins"));
-            written.Write(output);
         }
 
         foreach (ModHost? with in new[] { host, null })
@@ -109,8 +113,24 @@ internal static class Check
             Expect($"{how}: the ruins are still ruins ({ruined.Count(now.Contains)} of {ruined.Length})", ruined.All(now.Contains));
         }
 
+        Loot(data, walk, host, save, output + "-loot");
+        BeyondTheTown(data, walk, host, save);
+        KeptSetting(info, db, data);
+
         Console.WriteLine(s_failures == 0 ? "PASS      save and reload" : $"FAIL      {s_failures} save checks");
         return s_failures == 0 ? 0 : 1;
+    }
+
+    /// <summary>The game keeps only a setting that differs from the default, so an untouched one follows the mod's.</summary>
+    private static void KeptSetting(ModInfo info, GameDatabase db, PopulationData data)
+    {
+        foreach ((string? kept, string now) in new[] { ((string?)null, "30"), ("14", "14"), ("60", "60") })
+        {
+            ModHost host = ModHost.Load(new ModHostOptions([info], db, data, () => null,
+                _ => kept is null ? null : new Dictionary<string, string> { ["GraceDays"] = kept }));
+            string got = host.Settings.SelectMany(g => g.Settings).First(s => s.Key == "GraceDays").Text;
+            Expect($"setting: {(kept is null ? "never touched" : $"set to {kept}")}, the days are {got}", got == now);
+        }
     }
 
     private static void Expect(string what, bool ok)
@@ -122,6 +142,8 @@ internal static class Check
     private static World Open(string folder, PopulationData data, IWalkability walk, ModHost? mods, out LoadedSave loaded)
     {
         SaveGame save = SaveGame.Load(SaveFolder.Open(folder));
+        // A load leaves alone what the save does not name: as in a fresh process.
+        data.Relations.Reset();
         var systems = StandardSystems.Build(data, walk, new StandardSystemOptions
         {
             SynchronousPaths = true,
@@ -129,7 +151,7 @@ internal static class Check
             Population = new PopulationSettings { Background = false },
         }).Systems;
         World world = s_current = new World(new WorldSettings { Seed = 1, Threads = 1, PublishSnapshots = false }, walk, systems);
-        loaded = SaveLoader.Load(world, save, data, new SaveLoadOptions { Appearances = data.Appearances });
+        loaded = SaveLoader.Load(world, save, data, new SaveLoadOptions { Appearances = data.Appearances, Levels = s_levels });
         mods?.RestoreSaveData(world, save.ModData);
         return world;
     }
