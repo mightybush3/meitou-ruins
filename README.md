@@ -36,8 +36,8 @@ save: buildings that fell into ruin stay ruins, also without the mod.
 4. Check that you now have the file `mods\MeitouRuins\MeitouRuins.mod`. If there is one more folder in between,
    move the inner folder up.
 5. Start the Meitou launcher, open **Mods** and make sure that **MeitouRuins** is ticked.
-6. Press **Play**, then load your save in the game. Do not press **Continue** this first time: it can use the mod list stored in
-   your save, and the new mod is not on it yet.
+6. Press **Main menu**, or **Play** if there is no such button. Then load your save in the game. Do not press **Continue** this
+   first time: an older launcher then starts the game without the new mod.
 
 The mod runs if its settings are in the game under **Settings > Mods**.
 
