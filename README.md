@@ -144,5 +144,7 @@ the mod, and counts what a town held after walking away, saving and loading.
 
 ## Licence and credits
 
-GPL-3.0 (`LICENSE`), the same as the [Meitou client](https://github.com/VlcekM/MeitouClient) by VlcekM. Kenshi is by Lo-Fi Games; this project is not
-affiliated with them and ships none of their assets.
+Copyright (C) 2026-2027 mightybush3
+
+GPL-3.0-or-later (`LICENSE`), the same as the [Meitou client](https://github.com/VlcekM/MeitouClient) by VlcekM. Kenshi is by Lo-Fi Games; this project is
+not affiliated with them and ships none of their assets.
